@@ -167,8 +167,16 @@ directory, one stone at a time, in the order the user ticked them. Running from 
 directory is what makes the stone's own `CLAUDE.md`, `.claude/skills/` and git repository
 the session's context, so never run it from the touchstone root.
 
+A headless session cannot answer a permission prompt or a question, so give it everything it
+needs up front: the tools the stone's skill runs (git against the touchstone, the archive
+and cache refresh, the Flutter checks, file edits), and the answer to the only question it
+asks. The user already confirmed in step 10 which stones to upgrade and to which version,
+so say so in the prompt rather than letting the session stop on it:
+
 ```bash
-cd stones/todoapp && claude -p "/upgrade-touchstone" --permission-mode acceptEdits
+cd stones/todoapp && claude -p "/upgrade-touchstone The user already confirmed the upgrade to 2.0 (from the touchstone upgrade skill). Do not ask again, run the whole upgrade." \
+  --permission-mode acceptEdits \
+  --allowedTools "Bash(git *),Bash(mkdir *),Bash(tar *),Bash(rm *),Bash(mv *),Bash(flutter *),Bash(dart *),Edit,Write"
 ```
 
 Run each one in the foreground with a long timeout (ten minutes), and wait for it to finish
