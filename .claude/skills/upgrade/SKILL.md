@@ -158,15 +158,38 @@ The tool takes at most 4 options per question, so with more than 4 apps split th
 several questions in the same call (apps in alphabetical order, 4 per question, at most 4
 questions). With more than 16 apps, ask in successive calls.
 
-### 11. Hand over the upgrade of the selected stones
+### 11. Upgrade the selected stones
 
-The stones are gitignored folders of the touchstone and are never edited from here. For each
-selected app, end your report with the command that runs the `upgrade-touchstone` skill
-inside it, one line per app, in the order the user ticked them:
+Each stone carries its own `upgrade-touchstone` skill, which runs **inside the stone** and
+knows how to adopt the version just released. Don't edit the stone yourself and don't
+reimplement that skill here: run it, as a headless Claude session started from the stone's
+directory, one stone at a time, in the order the user ticked them. Running from the stone's
+directory is what makes the stone's own `CLAUDE.md`, `.claude/skills/` and git repository
+the session's context, so never run it from the touchstone root.
+
+```bash
+cd stones/todoapp && claude -p "/upgrade-touchstone" --permission-mode acceptEdits
+```
+
+Run each one in the foreground with a long timeout (ten minutes), and wait for it to finish
+before starting the next, so two sessions never fetch or commit at the same time. Keep the
+session's output: it is the only trace of what the stone's skill did.
+
+For each stone, read the output and record the outcome before moving on:
+
+- **Upgraded** — the output says the stone now pins the new version. Note the commit it
+  made, if the output names one.
+- **Already current** — the stone was already on the new version. Nothing to do.
+- **Failed** — the command exited non-zero, timed out, or the output ends on an error or a
+  question the headless session could not answer. Don't retry on your own and don't fall
+  back to editing the stone by hand: move on to the next stone and report it.
+
+A failure in one stone never stops the others. Report the outcome per stone at the end,
+one line each, then the apps left out, if any, in one line: `Left on 1.1: weather.`
+
+For every stone that failed, give the command that resumes the upgrade interactively
+inside it, one line per stone, so the user can finish by hand:
 
 ```bash
 cd stones/todoapp && claude "/upgrade-touchstone"
-cd stones/chess && claude "/upgrade-touchstone"
 ```
-
-Name the apps left out, if any, in one line: `Left on 1.1: weather.`
