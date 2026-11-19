@@ -205,8 +205,10 @@ lowest ranked feature bullet from all of them.
 
 ### iOS block
 
-One fenced block per locale, English first, each titled with the name of
-the language in that language:
+One fenced block per locale the app is translated in, and no other: an app
+translated in English and Spanish gets an English and a Spanish block
+only. English comes first, and each block is titled with the name of the
+language in that language:
 
 ````markdown
 **App Store X.Y.Z** (`<prev>..HEAD`, <count> commits)
@@ -243,8 +245,7 @@ them, so the block is pasted as is.
 
 The block holds one tagged part per locale the app is translated in, and
 no other: an app translated in English and Spanish gets `<en-US>` and
-`<es-ES>` only. The same locales, and only those, get a fenced block in
-the iOS block. The tag of a locale is `en-US` for `en`, `fr-FR` for `fr`,
+`<es-ES>` only. The tag of a locale is `en-US` for `en`, `fr-FR` for `fr`,
 `es-ES` for `es`, `it-IT` for `it`, and for any other locale the Google
 Play code of that language.
 
