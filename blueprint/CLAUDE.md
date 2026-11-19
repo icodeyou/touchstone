@@ -2,7 +2,7 @@
 
 ## Touchstone: The Global Instructions
 
-### Touchstone version : 1.22
+### Touchstone version : 1.23
 
 ### Prerequisites
 
