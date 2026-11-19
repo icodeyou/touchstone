@@ -239,10 +239,14 @@ One fenced block for all locales, with one count per locale in the title:
 ````
 
 The language tags and their closing tags are literal: the console reads
-them, so the block is pasted as is. The tags are `en-US`, `fr-FR`, `es-ES`
-and `it-IT`, and for any other locale the Google Play code of that
-language. When the app's `CLAUDE.md` lists its store locales, that list
-wins.
+them, so the block is pasted as is.
+
+The block holds one tagged part per locale the app is translated in, and
+no other: an app translated in English and Spanish gets `<en-US>` and
+`<es-ES>` only. The same locales, and only those, get a fenced block in
+the iOS block. The tag of a locale is `en-US` for `en`, `fr-FR` for `fr`,
+`es-ES` for `es`, `it-IT` for `it`, and for any other locale the Google
+Play code of that language.
 
 ### Left out
 
