@@ -4,3 +4,4 @@ stones/*
 
 # IDE
 .idea/
+.context/
