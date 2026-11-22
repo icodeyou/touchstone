@@ -1,0 +1,5 @@
+[workspace]
+setup_commands = ["sh ade/new_workspace.sh"]
+
+[skills]
+directories = [".claude/skills"]
