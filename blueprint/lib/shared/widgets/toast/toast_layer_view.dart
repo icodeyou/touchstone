@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:snowflake_flutter_theme/snowflake_flutter_theme.dart';
+import 'package:touchstone/core/theme/app_colors.dart';
 import 'package:touchstone/shared/widgets/toast/toast_controller.dart';
 
 /// Renders the global toast pill, bottom-center above the screen edge. Never

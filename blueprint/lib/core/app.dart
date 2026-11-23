@@ -2,7 +2,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:snowflake_flutter_theme/snowflake_flutter_theme.dart';
 import 'package:touchstone/core/i18n/translations.g.dart';
 import 'package:touchstone/core/riverpod/riverpod_observers.dart';
 import 'package:touchstone/core/routing/router.dart';
@@ -25,10 +24,7 @@ class MyApp extends StatelessWidget {
       child: TranslationProvider(
         child: MaterialApp.router(
           debugShowCheckedModeBanner: false,
-          theme: getSnowflakeThemeData(
-            mode: ThemeMode.light,
-            appColors: lightColors,
-          ),
+          theme: getAppThemeData(mode: ThemeMode.light, appColors: lightColors),
           routerConfig: router,
           builder: (_, child) => PhoneFrame(
             child: AppStartupWidget(

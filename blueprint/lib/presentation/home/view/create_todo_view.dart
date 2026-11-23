@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:snowflake_flutter_theme/snowflake_flutter_theme.dart';
 import 'package:touchstone/core/i18n/translations.g.dart';
+import 'package:touchstone/core/theme/app_colors.dart';
 import 'package:touchstone/presentation/home/controller/home_controller.dart';
+import 'package:touchstone/shared/widgets/mutation/mutation_controller.dart';
 import 'package:touchstone/shared/widgets/toast/toast_controller.dart';
 
 class CreateTodoView extends ConsumerStatefulWidget {
@@ -32,7 +33,7 @@ class _CreateTodoViewState extends ConsumerState<CreateTodoView> {
       setState(() => _errorText = null);
     }
     await ref
-        .read(myMutationControllerProvider(hashCode).notifier)
+        .read(MutationController.provider(hashCode).notifier)
         .action<void>(
           mutation: () =>
               ref.read(HomeController.provider.notifier).createTodo(title),
@@ -56,7 +57,7 @@ class _CreateTodoViewState extends ConsumerState<CreateTodoView> {
   @override
   Widget build(BuildContext context) {
     final isLoading =
-        ref.watch(myMutationControllerProvider(hashCode)) ==
+        ref.watch(MutationController.provider(hashCode)) ==
         MutationState.loading;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -90,7 +91,7 @@ class _CreateTodoViewState extends ConsumerState<CreateTodoView> {
           ),
           onSubmitted: (_) => _submit(),
         ),
-        const AppGap.s(),
+        const Gap(ThemeSizes.s),
         if (isLoading)
           Center(
             child: CircularProgressIndicator(

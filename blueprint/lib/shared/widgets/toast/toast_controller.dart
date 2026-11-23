@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:snowflake_flutter_theme/snowflake_flutter_theme.dart';
+import 'package:touchstone/core/theme/app_colors.dart';
 
 /// The toast currently displayed. A new `id` means a new toast (the layer
 /// restarts its pop-in animation on id change).

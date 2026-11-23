@@ -208,5 +208,6 @@ analyzer:
     - lib/app/i18n/**
     - android/**
     - ios/**
+    - web/**
   errors:
     invalid_annotation_target: ignore

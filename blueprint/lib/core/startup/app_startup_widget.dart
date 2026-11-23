@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:snowflake_flutter_theme/snowflake_flutter_theme.dart';
 import 'package:touchstone/core/i18n/translations.g.dart';
 import 'package:touchstone/core/startup/app_startup.dart';
+import 'package:touchstone/core/theme/app_colors.dart';
 
 /// Keeps the native splash while [AppStartup] is loading, then removes it and
 /// shows either [onLoaded] or an error view with a retry button.

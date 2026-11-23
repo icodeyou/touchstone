@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:snowflake_flutter_theme/snowflake_flutter_theme.dart';
 import 'package:touchstone/core/i18n/translations.g.dart';
 import 'package:touchstone/core/theme/app_colors.dart';
 import 'package:touchstone/domain/entity/todo.dart';
 import 'package:touchstone/presentation/home/controller/home_controller.dart';
+import 'package:touchstone/shared/widgets/mutation/mutation_controller.dart';
 import 'package:touchstone/shared/widgets/toast/toast_controller.dart';
 
 class TodoListView extends ConsumerWidget {
@@ -20,7 +20,7 @@ class TodoListView extends ConsumerWidget {
       itemBuilder: (context, index) {
         final todo = todos[index];
         final isCompleted = todo.status == TodoStatus.completed;
-        final mutationState = ref.watch(myMutationControllerProvider(todo.id));
+        final mutationState = ref.watch(MutationController.provider(todo.id));
         return ListTile(
           contentPadding: ThemeSizes.sym(h: ThemeSizes.m, v: ThemeSizes.xxs),
           title: AppText.m(
@@ -42,7 +42,7 @@ class TodoListView extends ConsumerWidget {
 
   void _onTodoTap(WidgetRef ref, Todo todo) {
     ref
-        .read(myMutationControllerProvider(todo.id).notifier)
+        .read(MutationController.provider(todo.id).notifier)
         .action<void>(
           mutation: () =>
               ref.read(HomeController.provider.notifier).toggleTodo(todo),
