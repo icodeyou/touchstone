@@ -63,6 +63,8 @@ the `prm` skill.
 
 ## Microsite
 
+Never work in the `microsite/` folder unless I specifically ask you to.
+
 When a website is coded in `microsite/`, remind the user to deploy it after
 each edit to that folder, with this exact line at the end of the response:
 
