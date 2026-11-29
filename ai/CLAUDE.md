@@ -41,23 +41,18 @@ single generic name that covers both uses (e.g. `lightBackground`).
 
 ## Commits
 
-### Single-commit tasks
-
-- When your task can fit in one commit, don't commit
-- Instead, you must suggest a commit message like this :
+- Always commit your work, adding `@` before `<type>` :
 
 ```txt
-gca "@<type>(<scope>): <the commit message>"
+@<type>(<scope>): the commit message
 ```
 
 This respects the conventional commit from [conventionalcommits.org](https://conventionalcommits.org)
 
-### Multi-commit tasks
-
-- If your task must be split in several commits, you can commit, but adding `@` before `<type>` :
+- When there has been at least one commit, finish your message with a sumup of the commits, under this title :
 
 ```txt
-@<type>(<scope>): the commit message
+🪵 NEW COMMITS :
 ```
 
 ## Shortcuts
