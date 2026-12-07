@@ -1,6 +1,6 @@
 ---
 name: upgrade
-description: Upgrade the Pixelita touchstone to a new version — bumps the version number in `_<FAMILY>.version` at the touchstone root, `blueprint/pubspec.yaml` and `blueprint/CLAUDE.md`, renaming the version file when a new major starts a new version family. Use this whenever the user wants to bump, release, or upgrade the touchstone (or blueprint) version, mentions a new touchstone version number like "2.0", asks to "pass the touchstone to the next version", or wants to start a new version family — even if they don't say the word "upgrade".
+description: Upgrade the Ooverflow touchstone to a new version — bumps the version number in `_<FAMILY>.version` at the touchstone root, `blueprint/pubspec.yaml` and `blueprint/CLAUDE.md`, renaming the version file when a new major starts a new version family. Use this whenever the user wants to bump, release, or upgrade the touchstone (or blueprint) version, mentions a new touchstone version number like "2.0", asks to "pass the touchstone to the next version", or wants to start a new version family — even if they don't say the word "upgrade".
 ---
 
 Upgrade the touchstone to a new version.

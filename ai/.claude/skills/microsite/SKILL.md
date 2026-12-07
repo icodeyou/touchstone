@@ -217,7 +217,7 @@ the live client.
 Provision the PostHog project yourself, through the PostHog MCP (`exec`
 with the `project` commands) or the API with the personal key the user's
 instructions name: look for a project named like the app, create it when
-missing (Pixelita projects live on the EU cloud, host
+missing (Ooverflow projects live on the EU cloud, host
 `https://eu.i.posthog.com`), read its project key back and write key and
 host into `api_keys.json`. The personal token never reaches a file. Add
 `VITE_POSTHOG_KEY` and `VITE_POSTHOG_HOST` to the Vercel project as
@@ -265,12 +265,12 @@ deploy command.
 ```
 
 From inside `microsite/`, with the user logged in to the Vercel CLI. The
-team scope is `pixelita` and the project is named like the app, lowercase
+team scope is `ooverflow` and the project is named like the app, lowercase
 (`ninjaroutine`); `vercel teams ls` confirms the scope when in doubt:
 
 ```sh
-vercel link --yes --scope pixelita --project <app>   # writes the ignored .vercel/
-vercel --prod --yes --scope pixelita
+vercel link --yes --scope ooverflow --project <app>   # writes the ignored .vercel/
+vercel --prod --yes --scope ooverflow
 ```
 
 `--yes` only skips the prompts; the CLI uploads the working tree, so run

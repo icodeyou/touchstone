@@ -1,6 +1,6 @@
 ---
 name: upgrade-touchstone
-description: Upgrade this app to the latest Pixelita touchstone version — bumps `Touchstone version` in the app's CLAUDE.md, refreshes the `.blueprint/` and `.ai/` caches, and brings the code in line with the new standards. Use this whenever the user wants to move the app to a newer blueprint or touchstone version, mentions a new touchstone version, asks to "update the blueprint", "refresh .blueprint", or wonders whether the app is still on the current version — even if they don't say the word "upgrade".
+description: Upgrade this app to the latest Ooverflow touchstone version — bumps `Touchstone version` in the app's CLAUDE.md, refreshes the `.blueprint/` and `.ai/` caches, and brings the code in line with the new standards. Use this whenever the user wants to move the app to a newer blueprint or touchstone version, mentions a new touchstone version, asks to "update the blueprint", "refresh .blueprint", or wonders whether the app is still on the current version — even if they don't say the word "upgrade".
 ---
 
 # Upgrading an app to a new touchstone version

@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:touchstone/shared/constants/app_constants.dart';
 
-/// Reports logs to Sentry. Each Pixelita app has its own Sentry project in
+/// Reports logs to Sentry. Each Ooverflow app has its own Sentry project in
 /// the shared organization, provisioned by the `sentry` skill when the app
 /// goes to production. Events carry an `app` tag and an app-name fingerprint
 /// suffix so they stay correctly separated even if several apps ever point

@@ -7,8 +7,8 @@ description: Wire this app to its own Sentry project. Use when the app goes to p
 
 Apps are created without any Sentry wiring; this skill adds it. It has two
 parts: conforming the code to the blueprint reference, and provisioning the
-Sentry project. Each Pixelita app gets its own project, in the single shared
-Pixelita organization.
+Sentry project. Each Ooverflow app gets its own project, in the single shared
+Ooverflow organization.
 
 ## Code
 

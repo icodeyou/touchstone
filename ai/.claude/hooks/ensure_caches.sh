@@ -6,7 +6,7 @@ missing=""
 [ -z "$missing" ] && exit 0
 
 fail() {
-  printf '{"continue": false, "stopReason": "🗿 Pixelita guard: %s"}' "$1"
+  printf '{"continue": false, "stopReason": "🗿 Ooverflow guard: %s"}' "$1"
   exit 0
 }
 
@@ -32,4 +32,4 @@ for cache in $missing; do
   fi
 done
 
-printf '{"systemMessage": "🗿 Pixelita: restored%s from touchstone tag %s."}' "$( printf ' %s' $missing )" "$version"
+printf '{"systemMessage": "🗿 Ooverflow: restored%s from touchstone tag %s."}' "$( printf ' %s' $missing )" "$version"
