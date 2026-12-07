@@ -8,7 +8,6 @@ import 'package:touchstone/core/routing/router.dart';
 import 'package:touchstone/core/startup/app_startup_widget.dart';
 import 'package:touchstone/core/startup/startup_providers.dart';
 import 'package:touchstone/core/theme/app_colors.dart';
-import 'package:touchstone/shared/constants/app_constants.dart';
 import 'package:touchstone/shared/widgets/toast/toast_layer_view.dart';
 
 class MyApp extends StatelessWidget {
@@ -26,7 +25,7 @@ class MyApp extends StatelessWidget {
           debugShowCheckedModeBanner: false,
           theme: getAppThemeData(mode: ThemeMode.light, appColors: lightColors),
           routerConfig: router,
-          builder: (_, child) => PortraitColumn(
+          builder: (_, child) => SquareColumn(
             child: AppStartupWidget(
               onLoaded: (_) => Stack(
                 fit: StackFit.expand,
@@ -48,11 +47,11 @@ class MyApp extends StatelessWidget {
   }
 }
 
-/// On web, caps the app width to a portrait aspect ratio, so a landscape
-/// browser window renders the app as a centered column with side margins
-/// painted in the app background color.
-class PortraitColumn extends StatelessWidget {
-  const PortraitColumn({required this.child, super.key});
+/// On web, caps the app width to its height, so a landscape browser window
+/// renders the app as a centered square with side margins painted in the app
+/// background color. A portrait window, like any phone, keeps its full width.
+class SquareColumn extends StatelessWidget {
+  const SquareColumn({required this.child, super.key});
 
   final Widget child;
 
@@ -64,7 +63,7 @@ class PortraitColumn extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final height = constraints.maxHeight;
-        final width = height * AppConstants.portraitAspectRatio;
+        final width = height;
         if (!height.isFinite || constraints.maxWidth <= width) {
           return child;
         }
