@@ -8,6 +8,7 @@ import 'package:touchstone/core/routing/router.dart';
 import 'package:touchstone/core/startup/app_startup_widget.dart';
 import 'package:touchstone/core/startup/startup_providers.dart';
 import 'package:touchstone/core/theme/app_colors.dart';
+import 'package:touchstone/shared/constants/app_constants.dart';
 import 'package:touchstone/shared/widgets/toast/toast_layer_view.dart';
 
 class MyApp extends StatelessWidget {
@@ -73,11 +74,14 @@ class SquareColumn extends StatelessWidget {
             child: SizedBox(
               width: width,
               height: height,
-              // AppText scales with MediaQuery width: report the column size.
+              // AppText scales with the MediaQuery width. Reporting the
+              // square width would blow text up, so report a phone's width
+              // for this height: text keeps its phone size, the layout still
+              // gets the whole square through its constraints.
               child: MediaQuery(
-                data: MediaQuery.of(
-                  context,
-                ).copyWith(size: Size(width, height)),
+                data: MediaQuery.of(context).copyWith(
+                  size: Size(height * AppConstants.portraitAspectRatio, height),
+                ),
                 child: child,
               ),
             ),

@@ -1,5 +1,10 @@
 class AppConstants {
   // ---------------------------------------------------------------------------
+  // Layout
+  /// Portrait aspect ratio (width / height) of a phone, used on web to scale
+  /// text as on a phone of the same height.
+  static const double portraitAspectRatio = 9 / 19.5;
+  // ---------------------------------------------------------------------------
   // Logging
   static const int logStacktraceNumber = 5;
   // ---------------------------------------------------------------------------
